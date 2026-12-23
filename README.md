@@ -2,6 +2,8 @@
 
 Website für ein erfundenes Hotel in Tunesien, mit Zimmerbuchung und Admin-Bereich. Geschrieben in PHP 8 ohne Framework, mit MariaDB.
 
+**[Live-Demo ansehen](https://royal-hotel-demo.onrender.com)** (nach einer Pause dauert der erste Aufruf etwa eine Minute)
+
 ![Startseite mit Pool und Navigation](docs/startseite.jpg)
 
 ## Funktionen
