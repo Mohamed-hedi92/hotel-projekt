@@ -50,6 +50,6 @@ render_header('services', 'Zimmer buchen');
             <button class="button" type="submit">Jetzt buchen</button>
         </form>
     </div>
-    <img src="images/zimmer-superior.jpg" alt="Superior-Zimmer mit Balkon und Meerblick">
+    <img src="images/zimmer-superior.jpg" alt="Superior-Zimmer mit Terrasse und Meerblick">
 </section>
 <?php render_footer(); ?>

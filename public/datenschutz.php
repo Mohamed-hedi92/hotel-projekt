@@ -15,6 +15,6 @@ render_header('datenschutz', 'Datenschutz');
     </ul>
     <h2>Cookies und externe Dienste</h2>
     <p>Die Seite setzt nur ein technisch notwendiges Session-Cookie. Schriften, Bilder und Skripte kommen vom eigenen Server.</p>
-    <p>Vor einer echten Veröffentlichung muss hier eine vollständige Datenschutzerklärung stehen.</p>
+    <p>In der Live-Demo werden alle Einträge beim nächsten Neustart gelöscht. Sie läuft bei Render in Frankfurt.</p>
 </article>
 <?php render_footer(); ?>

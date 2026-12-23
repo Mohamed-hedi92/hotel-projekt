@@ -35,7 +35,7 @@ render_header('index', 'Startseite');
 
 <section class="band">
     <div class="wrap split">
-        <img src="images/buffet.jpg" alt="Frische Vorspeisen am Buffet" loading="lazy">
+        <img src="images/buffet.jpg" alt="Vorspeisen am Buffet" loading="lazy">
         <div>
             <h2>Essen und Entspannen</h2>
             <p>Vier Restaurants und zwei Snackbars servieren regionale Spezialitäten, Meeresfrüchte und italienische Küche. Danach wartet das Spa mit Massagen und Behandlungen.</p>

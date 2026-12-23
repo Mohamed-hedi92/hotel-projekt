@@ -8,7 +8,7 @@ render_header('uberuns', 'Über Hammamet');
 <article class="wrap section text">
     <h1>Über Hammamet</h1>
     <p>Hammamet liegt an der Ostküste Tunesiens, zwischen Tunis und Sousse. Die Stadt ist für ihre langen Sandstrände, ihre Gärten und den Duft von Jasmin bekannt.</p>
-    <img src="images/anlage-abend.jpg" alt="Blick über die Hotelanlage zum Meer am Abend">
+    <img src="images/hammamet.jpg" alt="Weiße Kuppeln in Hammamet direkt am Meer">
 
     <h2>Die Altstadt</h2>
     <p>Die Medina liegt direkt am Meer. In den engen Gassen gibt es kleine Läden, Cafés und die Große Moschee. Von der Festung, der Kasbah, blicken Sie über die Dächer und die Bucht.</p>

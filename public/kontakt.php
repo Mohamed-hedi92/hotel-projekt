@@ -54,6 +54,6 @@ render_header('kontakt', 'Kontakt');
             <button class="button" type="submit">Nachricht senden</button>
         </form>
     </div>
-    <img src="images/empfang.jpg" alt="Empfang im Spa">
+    <img src="images/lobby.jpg" alt="Lobby mit Sesseln und Pflanzen">
 </section>
 <?php render_footer(); ?>

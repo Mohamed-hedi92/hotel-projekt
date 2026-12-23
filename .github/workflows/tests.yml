@@ -60,5 +60,11 @@ jobs:
           curl --retry 90 --retry-all-errors --retry-delay 2 -fsS http://localhost:10000/ | grep "Luxus Zimmer"
           echo "Bereit nach $SECONDS Sekunden"
           docker stats --no-stream demo
+      - name: Buchen funktioniert auch in der Demo
+        run: |
+          token=$(curl -fsS -c cookies http://localhost:10000/services.php | grep -oP 'name="_csrf" value="\K[0-9a-f]+' | head -1)
+          curl -fsSL -b cookies -c cookies http://localhost:10000/services.php \
+            -d "_csrf=$token" -d email=test@example.com -d kategorie=1 -d zimmer=1 -d erwachsene=1 -d kinder=0 \
+            -d "anreise=$(date -d '+40 days' +%F)" -d "abreise=$(date -d '+42 days' +%F)" | grep "Vielen Dank"
       - if: always()
         run: docker logs demo

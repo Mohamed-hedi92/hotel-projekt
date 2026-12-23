@@ -49,6 +49,6 @@ CREATE TABLE nachrichten (
 
 INSERT INTO zimmerkategorien (name, beschreibung, bild, preis_cent, max_personen, anzahl_zimmer) VALUES
 ('Einzelzimmer', 'Ruhiges Zimmer mit Schreibtisch für Alleinreisende.', 'zimmer-einzel.jpg', 6900, 1, 8),
-('Doppelzimmer', 'Zwei bequeme Betten und Platz zum Ankommen.', 'zimmer-doppel.jpg', 9900, 2, 12),
-('Superior Meerblick', 'Mehr Raum, eigener Balkon und Blick auf das Meer.', 'zimmer-superior.jpg', 13900, 3, 6),
-('Luxus Zimmer', 'Unser größtes Zimmer mit Sitzbereich und Terrasse.', 'zimmer-luxus.jpg', 18900, 4, 3);
+('Doppelzimmer', 'Zwei bequeme Betten und ein kleiner Balkon.', 'zimmer-doppel.jpg', 9900, 2, 12),
+('Superior Meerblick', 'Mehr Raum, eigene Terrasse und Blick auf das Meer.', 'zimmer-superior.jpg', 13900, 3, 6),
+('Luxus Zimmer', 'Unser größtes Zimmer mit eigenem Wohnbereich.', 'zimmer-luxus.jpg', 18900, 4, 3);
