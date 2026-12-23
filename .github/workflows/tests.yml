@@ -1,0 +1,49 @@
+name: Tests
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  phpunit:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: mariadb:11.4
+        env:
+          MARIADB_DATABASE: royal_hotel_test
+          MARIADB_ROOT_PASSWORD: test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      DB_HOST: 127.0.0.1
+      DB_NAME: royal_hotel_test
+      DB_PASSWORD: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_mysql, mbstring
+          coverage: none
+      - run: composer install --no-interaction --no-progress
+      - run: mysql -h 127.0.0.1 -u root -ptest royal_hotel_test < database/schema.sql
+      - run: composer test
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp .env.example .env
+      - run: docker compose up -d --build
+      - name: Startseite zeigt die Zimmer aus der Datenbank
+        run: curl --retry 10 --retry-all-errors --retry-delay 2 -fsS http://localhost:8080/ | grep "Luxus Zimmer"
+      - name: Admin anlegen
+        run: docker compose exec -T web php bin/create-admin.php admin@example.com > /dev/null
