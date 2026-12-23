@@ -7,6 +7,7 @@ declare(strict_types=1);
         php bin/create-admin.php admin@example.com "Vorname"
 
     Das Passwort wird zufällig erzeugt und nur einmal hier angezeigt.
+    Ist die Umgebungsvariable ADMIN_PASSWORD gesetzt, gilt stattdessen dieses.
     In der Datenbank steht nur der Hash.
 */
 
@@ -24,7 +25,8 @@ if (validate_email($email) !== null) {
     exit(1);
 }
 
-$password = bin2hex(random_bytes(8));
+$vorgabe = env('ADMIN_PASSWORD');
+$password = $vorgabe !== '' ? $vorgabe : bin2hex(random_bytes(8));
 
 db_query(
     'INSERT INTO users (name, email, password) VALUES (?, ?, ?)
@@ -32,4 +34,8 @@ db_query(
     [$name, $email, password_hash($password, PASSWORD_DEFAULT)]
 );
 
-echo "Admin:    $email\nPasswort: $password\n";
+echo "Admin:    $email\n";
+
+if ($vorgabe === '') {
+    echo "Passwort: $password\n";
+}

@@ -4,14 +4,14 @@ declare(strict_types=1);
 require '../bootstrap.php';
 
 $fotos = [
-    'pool-tag.jpg' => 'Der große Pool am Tag',
+    'hero.jpg' => 'Der große Pool am Tag',
     'anlage-abend.jpg' => 'Die Anlage am Abend',
-    'terrasse.jpg' => 'Pool und Palmen mit Blick zum Meer',
     'pool-nacht.jpg' => 'Der beleuchtete Pool bei Nacht',
+    'terrasse.jpg' => 'Die Sonnenterrasse am späten Abend',
+    'lobby.jpg' => 'Die Lobby',
     'lounge.jpg' => 'Die Lounge',
-    'dessert.jpg' => 'Süßes vom Buffet',
-    'garten-abend.jpg' => 'Sonnenuntergang im Garten',
-    'empfang.jpg' => 'Empfang im Spa',
+    'buffet.jpg' => 'Vorspeisen vom Buffet',
+    'dessert.jpg' => 'Süßes zum Abschluss',
 ];
 
 render_header('fotos', 'Fotos');

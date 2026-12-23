@@ -16,6 +16,7 @@ if (auth_id() !== null) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Royal Hotel Hammamet: Zimmer am Mittelmeer ansehen und buchen.">
+    <meta name="robots" content="noindex">
     <title><?= e($title) ?> | Royal Hotel</title>
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/style.css">
@@ -23,6 +24,7 @@ if (auth_id() !== null) {
 </head>
 <body>
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+<p class="demo-note"><strong>Demo:</strong> Dieses Hotel ist erfunden. Bitte keine echten Daten eingeben.</p>
 <header class="site-header">
     <div class="wrap">
         <a class="brand" href="index.php">Royal Hotel <span>Hammamet</span></a>

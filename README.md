@@ -13,6 +13,14 @@ Website für ein erfundenes Hotel in Tunesien, mit Zimmerbuchung und Admin-Berei
 
 ![Buchungsformular mit Preisvorschau](docs/buchung.jpg)
 
+<details>
+<summary>Screenshots aus dem Admin-Bereich</summary>
+
+![Liste der Buchungen und Nachrichten](docs/admin.jpg)
+
+![Formular zum Bearbeiten einer Buchung](docs/admin-bearbeiten.jpg)
+</details>
+
 ## Starten mit Docker
 
 ```bash
@@ -38,6 +46,12 @@ php -S localhost:8080 -t public
 Andere Zugangsdaten lassen sich über `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` und `DB_PASSWORD` setzen.
 </details>
 
+## Live-Demo auf Render
+
+`render.yaml` startet die Demo im kostenlosen Tarif von [Render](https://render.com). Apache, PHP und MariaDB laufen dort zusammen in einem Container aus dem Ordner `demo/`. Bei jedem Neustart sind wieder frische Beispieldaten da.
+
+Lokal lassen sich dieselben Beispieldaten mit `docker compose exec web php bin/seed-demo.php` anlegen.
+
 ## Aufbau
 
 | Ordner | Inhalt |
@@ -46,6 +60,7 @@ Andere Zugangsdaten lassen sich über `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`
 | `lib/` | Hilfsfunktionen: Datenbank, Login, Validierung, Buchungslogik |
 | `views/` | Kopf, Fuß und gemeinsame Formularfelder |
 | `database/` | Tabellen und Zimmerkategorien |
+| `demo/` | Container für die Live-Demo |
 | `tests/` | PHPUnit-Tests |
 
 ## Wie es funktioniert
@@ -68,4 +83,4 @@ GitHub Actions führt die Tests bei jedem Pull Request aus und startet dabei auc
 
 ## Hintergrund
 
-Das Projekt ist 2021 als Lernprojekt entstanden und wurde 2026 mit Unterstützung von Claude Code modernisiert. Das Hotel ist erfunden, Buchungen sind nicht echt. Ein Teil der Fotos stammt von [Le Royal Hammamet](https://www.leroyal.com/en/AFRICA/hammamet-tunisia); die Rechte liegen dort. Es besteht keine Verbindung zu diesem Hotel.
+Das Projekt ist 2021 als Lernprojekt entstanden und wurde 2026 mit Unterstützung von Claude Code modernisiert. Das Hotel ist erfunden, Buchungen sind nicht echt. Die Fotos stammen von Pexels, die Fotografen stehen in [`lib/photos.php`](lib/photos.php).

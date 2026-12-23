@@ -1,0 +1,8 @@
+# Sparsame Einstellungen für einen Server mit 512 MB Arbeitsspeicher
+[mariadbd]
+skip-networking
+performance_schema = OFF
+innodb_buffer_pool_size = 32M
+innodb_log_file_size = 16M
+key_buffer_size = 1M
+max_connections = 20

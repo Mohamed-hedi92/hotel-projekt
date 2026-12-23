@@ -19,6 +19,7 @@ require_once LIB_PATH . 'csrf.php';
 require_once LIB_PATH . 'database.php';
 require_once LIB_PATH . 'validation.php';
 require_once LIB_PATH . 'booking.php';
+require_once LIB_PATH . 'photos.php';
 require_once LIB_PATH . 'view.php';
 
 date_default_timezone_set('Europe/Berlin');
