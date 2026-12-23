@@ -1,0 +1,14 @@
+# Live-Demo auf Render: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: royal-hotel-demo
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./demo/Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    envVars:
+      # Render erzeugt das Passwort. Es steht nur im Dashboard unter "Environment".
+      - key: ADMIN_PASSWORD
+        generateValue: true

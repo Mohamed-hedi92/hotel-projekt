@@ -47,3 +47,18 @@ jobs:
         run: curl --retry 10 --retry-all-errors --retry-delay 2 -fsS http://localhost:8080/ | grep "Luxus Zimmer"
       - name: Admin anlegen
         run: docker compose exec -T web php bin/create-admin.php admin@example.com > /dev/null
+
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f demo/Dockerfile -t demo .
+      - name: Start mit so wenig Leistung wie im kostenlosen Tarif von Render
+        run: docker run -d --name demo --memory 512m --cpus 0.1 -e PORT=10000 -e ADMIN_PASSWORD=nur-fuer-den-test -p 10000:10000 demo
+      - name: Demo zeigt die Zimmer aus der Datenbank
+        run: |
+          curl --retry 90 --retry-all-errors --retry-delay 2 -fsS http://localhost:10000/ | grep "Luxus Zimmer"
+          echo "Bereit nach $SECONDS Sekunden"
+          docker stats --no-stream demo
+      - if: always()
+        run: docker logs demo

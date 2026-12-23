@@ -19,10 +19,17 @@ function start_session() : void
     session_set_cookie_params([
         'httponly' => true,
         'samesite' => 'Lax',
-        'secure' => ($_SERVER['HTTPS'] ?? 'off') !== 'off',
+        'secure' => is_https(),
     ]);
     ini_set('session.use_strict_mode', '1');
     session_start();
+}
+
+// Hinter einem Proxy (z.B. Render) kommt HTTPS nur über diesen Header an.
+function is_https() : bool
+{
+    return ($_SERVER['HTTPS'] ?? 'off') !== 'off'
+        || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
 }
 
 function session(?string $key = null, mixed $value = null) : mixed
