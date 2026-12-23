@@ -4,61 +4,29 @@ declare(strict_types=1);
 /*
     Session helpers
     ===============
-    
-    1. session
-    ----------
 
-    Schreibe eine Funktion, die Werte in der Session speichern
-    und aus der Session auslesen und löschen kann.
-
-    Sollte beim Aufruf der Funktion noch keine Session gestartet sein,
-    soll die Funktion eine Fehlermeldung ausgeben.
-
-    session(string $key, [mixed $value]) : mixed
-
-    Schaue dir dazu die folgenden Funktionen an:
-
-    unset();
-        // zB unset($variable);
-        //    unset($array['key']);
-    func_num_args();
-    session_status();
-
-    Die Funktion kann auf vier Arten aufgerufen werden:
-
-    a) session()
-
-    Gibt den gesamten Inhalt der Session zurück.
-
-    b) session($key)
-
-    Gibt den Wert zurück, der in der Session unter $key
-    gespeichert ist.
-    Wird $key nicht gefunden, soll null zurückgegeben werden.
-
-    c) session($key, $value)
-
-    Speichert $value unter dem Schlüssel $key in der Session.
-
-    d) session($key, null)
-
-    Löscht den Eintrag mit den Schlüssel $key aus der Session.
-
-    
-    Anwendungsbeispiele:
-
-    session();
-    session('name', 'Michael');   //=> Speichert 'Michael'
-    session('name');              //=> Liest 'Michael' aus
-    session('name', null);        //=> Löscht 'Michael'
+    start_session()          Startet die Session mit sicheren Cookie-Einstellungen.
+    session()                Gibt die ganze Session zurück.
+    session($key)            Liest einen Wert, null wenn er fehlt.
+    session($key, $value)    Speichert einen Wert.
+    session($key, null)      Löscht einen Wert.
+    flash($message)          Merkt sich eine Meldung für den nächsten Seitenaufruf.
+    flash()                  Liest diese Meldung und löscht sie.
 */
 
-function session(string $key = null, $value = null)
+function start_session() : void
 {
-    if (session_status() !== PHP_SESSION_ACTIVE) {
-        trigger_error('You have to call session_start() before you can use the session module.');
-    }
+    session_set_cookie_params([
+        'httponly' => true,
+        'samesite' => 'Lax',
+        'secure' => ($_SERVER['HTTPS'] ?? 'off') !== 'off',
+    ]);
+    ini_set('session.use_strict_mode', '1');
+    session_start();
+}
 
+function session(?string $key = null, mixed $value = null) : mixed
+{
     if (func_num_args() === 0) {
         return $_SESSION;
     }
@@ -69,8 +37,21 @@ function session(string $key = null, $value = null)
 
     if ($value === null) {
         unset($_SESSION[$key]);
-    
     } else {
         $_SESSION[$key] = $value;
     }
+
+    return $value;
+}
+
+function flash(?string $message = null) : ?string
+{
+    if ($message !== null) {
+        return session('_flash', $message);
+    }
+
+    $message = session('_flash');
+    session('_flash', null);
+
+    return $message;
 }

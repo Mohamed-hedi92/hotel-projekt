@@ -1,92 +1,55 @@
 <?php
 declare(strict_types=1);
 
-require 'session.php';
-
 /*
     Authentication helpers
     ======================
 
-    1. login
-    --------
-    
-    login(mixed $user) : void
-
-    Meldet einen Benutzer am System an.
-
-    Anwendungsbeispiele:
-        login(['id' => 1, 'email'=> 'a@moo.de', ...]);
+    attempt_login($email, $password)   Prüft die Daten und meldet an.
+    login($user) / logout()            Meldet an bzw. ab.
+    auth_id()                          Id des angemeldeten Benutzers oder null.
+    require_login()                    Schützt eine Seite vor Gästen.
 */
 
-function login(array $user)
+// Hash eines zufälligen Wertes: Damit dauert die Prüfung bei unbekannter
+// E-Mail genauso lange und verrät nicht, welche Adressen existieren.
+const DUMMY_HASH = '$2y$10$oCzhbJjCMmRGSAa9u6Fn/e3dFPedvJ6.kRX6g2MOZMIgr7zu5JVg.';
+
+function attempt_login(string $email, string $password) : bool
 {
-    session('_user', $user);
+    $user = db_first('SELECT id, name, password FROM users WHERE email = ?', [$email]);
+
+    if (!password_verify($password, $user['password'] ?? DUMMY_HASH) || !$user) {
+        return false;
+    }
+
+    login($user);
+
+    return true;
 }
 
+function login(array $user) : void
+{
+    // Neue Session-Id nach dem Login (gegen Session Fixation)
+    session_regenerate_id(true);
+    session('_user', ['id' => $user['id'], 'name' => $user['name']]);
+}
 
-/*
-    2. logout
-    ---------
-
-    logout() : void
-
-    Meldet den angemeldeten Benutzer ab.
-*/
-
-function logout()
+function logout() : void
 {
     session('_user', null);
+    session('_csrf', null);
+    session_regenerate_id(true);
 }
 
-
-/*
-    3. auth_user
-    
-    auth_user([string $key]) : mixed
-
-    Kann mit und ohne $key aufgerufen werden.
-
-    Ohne $key:
-    
-    auth_user() : mixed
-
-    Gibt die gespeicherten Daten des eingeloggten Benutzers zurück.
-    Man erhält also wieder das Array bzw die Daten, die man mit login()
-    gespeichert hat.
-    Gibt es keinen eingeloggten Benutzer, soll die Funktion
-    null zurückgeben.
-
-    Mit $key:
-
-    auth_user('email') : mixed
-
-    Gibt den Wert zurück, der unter dem übergebenen
-    Key gespeichert ist.
-    
-    Wenn der Key nicht existiert, soll null TODO zurückgegeben werden.
-*/
-
-function auth_user($key = null)
+function auth_id() : ?int
 {
-    if ($key === null) {
-        return session('_user');
+    return session('_user')['id'] ?? null;
+}
+
+function require_login() : void
+{
+    if (auth_id() === null) {
+        redirect('login.php');
     }
-    
-    return session('_user')[$key] ?? null;
-}
-
-
-/*
-    4. auth_id
-    
-    auth_id() : int
-
-    Gibt die id des angemeldeten Benutzers zurück. Wir gehen in dieser
-    Funktion davon aus, dass das Array, das mit login() gespeichert wurde,
-    einen Key namens id enthält. Wenn nicht, soll die Funktion null zurückgeben.
-*/
-
-function auth_id()
-{
-    return auth_user('id');
 }
